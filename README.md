@@ -32,8 +32,10 @@
 compose.yaml                      تشغيل WordPress وMariaDB
 wordpress/themes/souq-qareeb/    القالب والواجهة العربية ووظائف الإعلانات
 wordpress/mu-plugins/            إضافات التخصيص وحماية الدفع التجريبي
+wordpress/plugins/souq-marketing/ SEO وGA4 وTidio وصفحة الخصوصية (تُثبَّت كملف ZIP)
 scripts/                         فحوصات وأوامر نشر موثقة
 docs/                            حزمة المناقشة والتسليم وسجل الاختبارات
+docs/phase4/                     مخطط سير الطلب ودليل تنفيذ المرحلة الرابعة
 ```
 
 ## تشغيل نسخة تطوير مستقلة
