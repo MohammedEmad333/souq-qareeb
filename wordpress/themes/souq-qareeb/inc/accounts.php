@@ -44,6 +44,29 @@ function sq_account_listings_url() {
     return wc_get_endpoint_url( 'my-listings', '', wc_get_page_permalink( 'myaccount' ) );
 }
 
+/** Send guests to the branded account page and remember that they came from "Add listing". */
+function sq_listing_login_url() {
+    $account = function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'myaccount' ) > 0
+        ? get_permalink( wc_get_page_id( 'myaccount' ) ) : '';
+    return $account ? add_query_arg( 'sq_return', 'add-listing', $account ) : wp_login_url( get_permalink() );
+}
+
+/**
+ * WooCommerce follows a posted "redirect" field after login or registration.
+ * Only a fixed keyword is accepted, so the query string cannot choose the target.
+ */
+function sq_listing_return_field() {
+    if ( ! isset( $_GET['sq_return'] ) || 'add-listing' !== $_GET['sq_return'] ) {
+        return;
+    }
+    $page = get_page_by_path( 'add-listing' );
+    if ( $page && 'publish' === $page->post_status ) {
+        echo '<input type="hidden" name="redirect" value="' . esc_url( get_permalink( $page ) ) . '">';
+    }
+}
+add_action( 'woocommerce_login_form_end', 'sq_listing_return_field' );
+add_action( 'woocommerce_register_form_end', 'sq_listing_return_field' );
+
 /** Show contextual guidance above WooCommerce's native login/registration forms. */
 add_action( 'woocommerce_before_customer_login_form', function () {
     $enabled = 'yes' === get_option( 'woocommerce_enable_myaccount_registration', 'no' );
