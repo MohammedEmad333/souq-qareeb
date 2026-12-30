@@ -51,7 +51,7 @@ $alerts = array(
     <section class="sq-listing-login">
       <h2>سجّل الدخول لإضافة إعلان</h2>
       <p>نحتاج إلى حسابك حتى نتمكن من ربط الإعلان بصاحبه ومراجعته قبل النشر.</p>
-      <a class="sq-button" href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>">تسجيل الدخول</a>
+      <a class="sq-button" href="<?php echo esc_url( sq_listing_login_url() ); ?>">تسجيل الدخول</a>
     </section>
   <?php elseif ( ! class_exists( 'WooCommerce' ) ) : ?>
     <p class="sq-listing-alert">إنشاء الإعلانات غير متاح حاليًا.</p>
